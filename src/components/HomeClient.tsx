@@ -22,7 +22,7 @@ function HomeSections() {
       <ServicesSection onOpenContact={openContact} />
       <AboutSection />
       <ClientsSection />
-      <HighlightsSection />
+      <HighlightsSection initialLimit={8} />
       <TeamSection />
       <WhyChooseSection />
       <ProcessSection />

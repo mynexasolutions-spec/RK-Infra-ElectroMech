@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
-import { COMPANY_INFO, TEAM_MEMBERS } from "@/data/siteData";
+import { TEAM_MEMBERS } from "@/data/siteData";
 
 export function TeamSection() {
   return (
@@ -49,22 +48,6 @@ export function TeamSection() {
                 <span className="mt-2 inline-block rounded-md bg-[#d91424] px-3.5 py-1 text-xs sm:text-sm font-semibold text-white shadow-xs">
                   {member.role}
                 </span>
-
-                {member.phone && (
-                  <div className="mt-2.5">
-                    <a
-                      href={COMPANY_INFO.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-bold text-neutral-800 hover:text-emerald-700 transition-colors"
-                    >
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#22c55e] text-white shrink-0">
-                        <MessageCircle className="w-3 h-3 fill-current" />
-                      </span>
-                      <span>{member.phone}</span>
-                    </a>
-                  </div>
-                )}
               </div>
             </article>
           ))}

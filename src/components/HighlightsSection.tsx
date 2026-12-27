@@ -20,8 +20,21 @@ type GalleryPreview = {
 
 type ModalPreview = HighlightPreview | GalleryPreview | null;
 
-export function HighlightsSection() {
+interface HighlightsSectionProps {
+  initialLimit?: number;
+}
+
+export function HighlightsSection({ initialLimit }: HighlightsSectionProps) {
   const [preview, setPreview] = useState<ModalPreview>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  const hasMore =
+    typeof initialLimit === "number" &&
+    FIELD_WORK_GALLERY.length > initialLimit;
+  const visiblePhotos =
+    hasMore && !expanded
+      ? FIELD_WORK_GALLERY.slice(0, initialLimit)
+      : FIELD_WORK_GALLERY;
 
   const activePhoto =
     preview?.kind === "gallery" ? FIELD_WORK_GALLERY[preview.index] : null;
@@ -108,7 +121,7 @@ export function HighlightsSection() {
           </div>
 
           <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4">
-            {FIELD_WORK_GALLERY.map((photo, index) => (
+            {visiblePhotos.map((photo, index) => (
               <button
                 key={photo.id}
                 type="button"
@@ -140,6 +153,18 @@ export function HighlightsSection() {
               </button>
             ))}
           </div>
+
+          {hasMore && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                className="inline-flex items-center justify-center rounded-md bg-[#d91424] hover:bg-[#b50e1c] px-7 py-3 text-sm sm:text-base font-bold text-white shadow-md transition-colors cursor-pointer"
+              >
+                {expanded ? "Show Less" : "Show More"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

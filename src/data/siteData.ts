@@ -422,7 +422,6 @@ export const TEAM_MEMBERS = [
     name: "Reyaz Ahmed",
     role: "Director",
     image: "/images/team-reyaz.jpg",
-    phone: "+91 82279 03296",
   },
   {
     name: "Kausar Sai",

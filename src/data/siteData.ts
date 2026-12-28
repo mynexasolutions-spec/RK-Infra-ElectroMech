@@ -4,7 +4,7 @@ export const COMPANY_INFO = {
   tagline: "Reliable EPC, Infrastructure & Overseas Manpower Solutions",
   cin: "U43210BR2026PTC090277",
   address:
-    "Ground Floor, Ward No. 07, Village Daraul, Post Goithahi, Dist. West Champaran, Bihar – 845455",
+    "First Floor, Ward No- 06, Village- Daraul, Post- Goithahi, District- West Champaran, Bihar- 845455",
   phoneDisplay: "+91 82279 03296",
   phoneHref: "tel:+918227903296",
   whatsappHref:
